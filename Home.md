@@ -1,36 +1,46 @@
-# Website Downloader Wiki
+# Website Downloader CLI — Wiki
 
-Welcome to the **Website Downloader** wiki.
+**Turn any website you're authorized to copy into a fast, browsable offline mirror — with one command.**
 
-Website Downloader is a lightweight Python CLI tool that creates a browsable offline copy of a website by:
+Website Downloader CLI is a modern, hackable alternative to `wget --mirror` and HTTrack, built in pure Python. It crawls pages, downloads assets, rewrites links, and saves everything into a local folder you can open, inspect, archive, or move into a migration workflow.
 
-- crawling same-origin HTML pages
-- downloading internal assets such as CSS, JavaScript, images, fonts, media, and manifests
-- rewriting references so the site works locally
-- optionally downloading approved external assets such as CDN-hosted CSS, JS, images, and fonts
+```bash
+pip install website-downloader
+website-downloader --url https://example.com --destination example_backup --page-threads 4
+```
 
-It is useful for:
+Open `example_backup/index.html` in your browser and the whole site works from disk — pages, styles, scripts, images, fonts, and media, with links rewritten for offline browsing.
 
-- offline backups
-- migration prep
-- web archiving
-- lab testing
-- local review of site structure
+## What it's good for
 
-## Main Features
+- **Offline backups** and **web archiving**
+- **Migration prep** — capture a site before a rebuild or host move
+- **Static-site review** — inspect HTML/CSS/JS/media locally
+- **Authenticated snapshots** of portals and staging sites you're allowed to access
 
-- Same-origin page crawling
-- Offline rewrite support for common HTML and CSS references
-- Optional external asset downloading
-- External domain allowlisting with `--external-domains`
-- Concurrent asset downloads with worker threads
-- Retry and backoff handling
-- Safer path handling with sanitization, hashing, and long-path fallbacks
+## Documentation
 
-## Start Here
+| Page | What's inside |
+| --- | --- |
+| [[Installation and Quick Start]] | Install options, extras, first crawl |
+| [[CLI Reference]] | Every command-line flag, with defaults |
+| [[Cookbook]] | Copy-paste recipes for common tasks |
+| [[JavaScript Rendering]] | Mirroring React/Vue/Next.js sites with Playwright |
+| [[Incremental Updates]] | `--update`, ETag/Last-Modified caching |
+| [[Exports Zip and WARC]] | Portable archive output |
+| [[External Assets and CDN]] | Downloading approved third-party assets |
+| [[How It Works]] | Architecture and crawl model |
+| [[Troubleshooting and FAQ]] | Common problems and answers |
+| [[Contributing]] | Dev setup, tests, and the CLA |
 
-- [[Installation-and-Quick-Start]]
-- [[CLI-Options]]
-- [[How-It-Works]]
-- [[External-Assets-and-CDN-Handling]]
-- [[Troubleshooting]]
+## Key features at a glance
+
+- 🚀 Parallel page fetching (`--page-threads`) and threaded asset downloads
+- ⚛️ Optional JavaScript rendering via Playwright (`--render-js`)
+- 🔁 Incremental re-mirroring with `--update` (ETag / Last-Modified)
+- 🍪 Cookies and custom headers for authorized access
+- 🧭 Sitemap-aware crawl seeding (`--sitemap`)
+- 📦 Zip and WARC 1.1 export
+- 🪟 Cross-platform-safe paths (long paths, reserved names, query hashing)
+
+> ⚠️ **Responsible use:** only mirror sites you own, have permission to archive, or are legally allowed to access. See [[Troubleshooting and FAQ]] for polite-crawling guidance.

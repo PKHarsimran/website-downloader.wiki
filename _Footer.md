@@ -1,0 +1,1 @@
+Website Downloader CLI — MIT licensed · [GitHub](https://github.com/PKHarsimran/website-downloader) · [PyPI](https://pypi.org/project/website-downloader/) · Only mirror sites you are authorized to copy.
