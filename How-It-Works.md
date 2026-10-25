@@ -2,6 +2,27 @@
 
 **Workflow:** Crawl → Discover → Download → Rewrite → Save
 
+## Animated walkthrough
+
+Watch the crawler turn a live website into a saved mirror, with simplified code from the real modules alongside each stage. The animation is silent and runs for 32 seconds.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/PKHarsimran/website-downloader/f439e7a6cea92b27f6ff27100b9d738db81e8805/docs/how-it-works.gif" alt="Animated walkthrough of URL seeding, page discovery, parallel asset downloads, link rewriting, mirror and manifest output, and offline browsing" width="896" />
+</p>
+
+[Download the 720p video](https://raw.githubusercontent.com/PKHarsimran/website-downloader/f439e7a6cea92b27f6ff27100b9d738db81e8805/docs/how-it-works.mp4) for local playback, or read the chapters below. The media is shared with the repository README and pinned to its approved version.
+
+| Time | What happens | Code to explore |
+| --- | --- | --- |
+| 0:00–0:04 | A starting URL and crawl options give the crawler its task. | [`cli.py`](https://github.com/PKHarsimran/website-downloader/blob/main/website_downloader/cli.py) |
+| 0:04–0:09 | Pages are fetched, parsed, and searched for more page links and assets. Playwright rendering is optional. | [`crawler.py`](https://github.com/PKHarsimran/website-downloader/blob/main/website_downloader/crawler.py), [`render.py`](https://github.com/PKHarsimran/website-downloader/blob/main/website_downloader/render.py) |
+| 0:09–0:15 | CSS, JavaScript, images, and fonts move through parallel asset workers with retries and size limits. | [`http.py`](https://github.com/PKHarsimran/website-downloader/blob/main/website_downloader/http.py) |
+| 0:15–0:20 | Recognized page and asset references are rewritten to point to saved local files. | [`rewrite.py`](https://github.com/PKHarsimran/website-downloader/blob/main/website_downloader/rewrite.py) |
+| 0:20–0:26 | The mirror is saved. `--manifest FILE` adds resource outcomes; ZIP and WARC exports are optional. | [`manifest.py`](https://github.com/PKHarsimran/website-downloader/blob/main/website_downloader/manifest.py), [`exports.py`](https://github.com/PKHarsimran/website-downloader/blob/main/website_downloader/exports.py) |
+| 0:26–0:32 | Saved pages and local assets remain available for offline browsing. | The destination folder and `index.html` |
+
+The chapters illustrate the crawl model: asset downloads, discovery, rewriting, and saving can overlap during a real crawl. A mirror preserves downloaded content; live APIs and server-side features may still require their original services.
+
 ## High-level flow
 
 1. Parse and validate command-line options.
@@ -13,7 +34,7 @@
 7. Queue assets for download and follow same-origin pages up to `--max-pages`.
 8. Rewrite references to local relative paths.
 9. Save rewritten HTML and downloaded assets into the destination folder.
-10. Optionally write zip / WARC archives.
+10. Optionally write a JSON crawl manifest and zip / WARC archives.
 
 ## Crawl model
 
@@ -61,6 +82,6 @@ example_backup/
   cdn/<domain>/  (approved external assets)
 ```
 
-Plus a `web_scraper.log` crawl log, and optional zip / WARC archives.
+Plus a `web_scraper.log` crawl log, an optional JSON report with `--manifest FILE`, and optional zip / WARC archives. See the [manifest format](https://github.com/PKHarsimran/website-downloader/blob/main/docs/manifest.md) for resource outcomes, cache behavior, and limits.
 
 See also: [[Incremental Updates]], [[JavaScript Rendering]], [[Exports Zip and WARC]].

@@ -4,6 +4,8 @@
 
 Website Downloader CLI is a modern, hackable alternative to `wget --mirror` and HTTrack, built in pure Python. It crawls pages, downloads assets, rewrites links, and saves everything into a local folder you can open, inspect, archive, or move into a migration workflow.
 
+**New here?** [Watch the 32-second animated walkthrough](https://github.com/PKHarsimran/website-downloader/wiki/How-It-Works#animated-walkthrough), then explore the scene-by-scene guide and source links.
+
 ```bash
 pip install website-downloader
 website-downloader --url https://example.com --destination example_backup --page-threads 4
